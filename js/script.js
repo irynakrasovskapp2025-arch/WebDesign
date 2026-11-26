@@ -1,0 +1,51 @@
+const swiper = new Swiper('.reviews-swiper', {
+  slidesPerView: 1,
+  spaceBetween: 24,
+  loop: true,
+  grabCursor: true,
+  a11y: {
+    enabled: true,
+    nextSlideMessage: 'Наступний відгук',
+    prevSlideMessage: 'Попередній відгук',
+  },
+  keyboard: { enabled: true, onlyInViewport: true },
+  navigation: {
+    nextEl: '.reviews-next',
+    prevEl: '.reviews-prev',
+  },
+  pagination: {
+    el: '.reviews-pagination',
+    clickable: true,
+    bulletClass: 'inline-block h-2.5 w-2.5 rounded-full bg-stone-300 cursor-pointer transition-all duration-300',
+    bulletActiveClass: '!w-8 !bg-candle-500',
+  },
+  autoplay: {
+    delay: 3500,
+    disableOnInteraction: false,
+    pauseOnMouseEnter: true,
+  },
+  breakpoints: {
+    640: { slidesPerView: 2, spaceBetween: 24 },
+    1024: { slidesPerView: 3, spaceBetween: 28 },
+    1280: { slidesPerView: 3, spaceBetween: 32 },
+  },
+});
+
+Fancybox.bind('[data-fancybox="coffee-gallery"]', {
+  animated: true,
+  showClass: 'f-fadeIn',
+  hideClass: 'f-fadeOut',
+  Images: {
+    zoom: true,
+    Panzoom: {
+      maxScale: 3,
+    },
+  },
+  Toolbar: {
+    display: {
+      left: [],
+      middle: [],
+      right: ['iterateZoom', 'fullscreen', 'close'],
+    },
+  },
+});

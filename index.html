@@ -7,6 +7,8 @@
   <meta name="description" content="Натуральні соєві й кокосові свічки ручної роботи. Пройдіть квіз і підберіть аромат за настроєм або оберіть подарунковий набір.">
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5/dist/fancybox/fancybox.css">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -84,6 +86,7 @@
       <div class="hero-container">
         <div class="hero-text">
           <h1 class="hero-title text-3xl leading-[1.15] sm:text-4xl lg:text-5xl" id="hero-title">Свічки, що створюють ваш настрій</h1>
+          <p class="mb-4 min-h-[1.75em] text-lg font-semibold text-[#f5efe6] sm:text-xl"><span id="typed-text"></span></p>
           <p class="hero-description">Натуральні соєві та кокосові свічки ручної роботи — для затишних вечорів, турботи про себе й особливих подарунків.</p>
           <div class="hero-cta flex flex-col items-stretch gap-3 min-[480px]:flex-row min-[480px]:items-center">
             <a class="w-full rounded-xl bg-[#8c6239] text-center text-white transition-all hover:scale-[1.02] hover:bg-[#724f2d] active:scale-[0.98] min-[480px]:w-auto" href="#quiz"><i class="icon fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Підібрати свій аромат</a>
@@ -308,6 +311,181 @@
 
   </main>
 
+
+<!-- ===== Section: Reviews ===== -->
+    <section id="reviews" class="relative py-16 sm:py-20 lg:py-24 bg-gradient-to-b from-candle-50 via-stone-50 to-candle-50 overflow-hidden" aria-labelledby="reviews-title">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+        <!-- Heading -->
+        <div class="mx-auto max-w-2xl text-center mb-10 sm:mb-14">
+          <span class="inline-block text-xs sm:text-sm font-semibold uppercase tracking-widest text-candle-600 mb-3">Відгуки клієнтів</span>
+          <h2 id="reviews-title" class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-stone-900 leading-tight">
+            Нас обирають <span class="text-candle-600">за атмосферу</span>
+          </h2>
+          <p class="mt-4 text-base sm:text-lg text-stone-500 leading-relaxed">
+            Тисячі покупців вже створили затишок у своєму домі разом із CandleSvit.
+          </p>
+        </div>
+
+        <!-- Swiper -->
+        <div class="relative max-w-4xl mx-auto">
+          <div class="swiper reviews-swiper !py-4" role="region" aria-roledescription="карусель" aria-label="Відгуки клієнтів">
+
+            <div class="swiper-wrapper">
+              <!-- Slide 1 -->
+              <div class="swiper-slide h-auto" role="group" aria-roledescription="слайд" aria-label="1 з 6">
+                <figure class="h-full flex flex-col gap-5 rounded-2xl bg-white p-6 sm:p-8 shadow-sm ring-1 ring-stone-200/70 transition-shadow duration-300 hover:shadow-lg hover:shadow-candle-100">
+                  <div class="flex items-center gap-1 text-candle-500" role="img" aria-label="Рейтинг 5 з 5 зірок">
+                    <svg class="h-5 w-5 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 0 0 .95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.446a1 1 0 0 0-.363 1.118l1.286 3.958c.3.922-.755 1.688-1.539 1.118l-3.367-2.446a1 1 0 0 0-1.175 0l-3.366 2.446c-.784.57-1.839-.196-1.54-1.118l1.287-3.958a1 1 0 0 0-.364-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.163a1 1 0 0 0 .95-.69l1.285-3.958Z"/></svg>
+                    <svg class="h-5 w-5 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 0 0 .95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.446a1 1 0 0 0-.363 1.118l1.286 3.958c.3.922-.755 1.688-1.539 1.118l-3.367-2.446a1 1 0 0 0-1.175 0l-3.366 2.446c-.784.57-1.839-.196-1.54-1.118l1.287-3.958a1 1 0 0 0-.364-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.163a1 1 0 0 0 .95-.69l1.285-3.958Z"/></svg>
+                    <svg class="h-5 w-5 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 0 0 .95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.446a1 1 0 0 0-.363 1.118l1.286 3.958c.3.922-.755 1.688-1.539 1.118l-3.367-2.446a1 1 0 0 0-1.175 0l-3.366 2.446c-.784.57-1.839-.196-1.54-1.118l1.287-3.958a1 1 0 0 0-.364-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.163a1 1 0 0 0 .95-.69l1.285-3.958Z"/></svg>
+                    <svg class="h-5 w-5 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 0 0 .95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.446a1 1 0 0 0-.363 1.118l1.286 3.958c.3.922-.755 1.688-1.539 1.118l-3.367-2.446a1 1 0 0 0-1.175 0l-3.366 2.446c-.784.57-1.839-.196-1.54-1.118l1.287-3.958a1 1 0 0 0-.364-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.163a1 1 0 0 0 .95-.69l1.285-3.958Z"/></svg>
+                    <svg class="h-5 w-5 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 0 0 .95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.446a1 1 0 0 0-.363 1.118l1.286 3.958c.3.922-.755 1.688-1.539 1.118l-3.367-2.446a1 1 0 0 0-1.175 0l-3.366 2.446c-.784.57-1.839-.196-1.54-1.118l1.287-3.958a1 1 0 0 0-.364-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.163a1 1 0 0 0 .95-.69l1.285-3.958Z"/></svg>
+                  </div>
+                  <blockquote class="flex-1 text-sm sm:text-base leading-relaxed text-stone-600">
+                    «Свічка "Ваніль і кедр" неймовірна! Аромат розлітається по всій квартирі, а горить рівно вже другий тиждень. Це найкраща свічка, яку я купувала в Україні.»
+                  </blockquote>
+                  <figcaption class="flex items-center gap-4 pt-1">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=96&h=96&q=80" alt="Аватар Оксани" loading="lazy" class="h-12 w-12 rounded-full object-cover ring-2 ring-candle-100" width="48" height="48" />
+                    <div>
+                      <p class="text-sm font-semibold text-stone-900">Оксана Волинець</p>
+                      <p class="text-xs text-stone-400">Львів · 12 листопада 2026</p>
+                    </div>
+                  </figcaption>
+                </figure>
+              </div>
+
+              <!-- Slide 2 -->
+              <div class="swiper-slide h-auto" role="group" aria-roledescription="слайд" aria-label="2 з 6">
+                <figure class="h-full flex flex-col gap-5 rounded-2xl bg-white p-6 sm:p-8 shadow-sm ring-1 ring-stone-200/70 transition-shadow duration-300 hover:shadow-lg hover:shadow-candle-100">
+                  <div class="flex items-center gap-1 text-candle-500" role="img" aria-label="Рейтинг 5 з 5 зірок">
+                    <svg class="h-5 w-5 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 0 0 .95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.446a1 1 0 0 0-.363 1.118l1.286 3.958c.3.922-.755 1.688-1.539 1.118l-3.367-2.446a1 1 0 0 0-1.175 0l-3.366 2.446c-.784.57-1.839-.196-1.54-1.118l1.287-3.958a1 1 0 0 0-.364-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.163a1 1 0 0 0 .95-.69l1.285-3.958Z"/></svg>
+                    <svg class="h-5 w-5 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 0 0 .95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.446a1 1 0 0 0-.363 1.118l1.286 3.958c.3.922-.755 1.688-1.539 1.118l-3.367-2.446a1 1 0 0 0-1.175 0l-3.366 2.446c-.784.57-1.839-.196-1.54-1.118l1.287-3.958a1 1 0 0 0-.364-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.163a1 1 0 0 0 .95-.69l1.285-3.958Z"/></svg>
+                    <svg class="h-5 w-5 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 0 0 .95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.446a1 1 0 0 0-.363 1.118l1.286 3.958c.3.922-.755 1.688-1.539 1.118l-3.367-2.446a1 1 0 0 0-1.175 0l-3.366 2.446c-.784.57-1.839-.196-1.54-1.118l1.287-3.958a1 1 0 0 0-.364-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.163a1 1 0 0 0 .95-.69l1.285-3.958Z"/></svg>
+                    <svg class="h-5 w-5 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 0 0 .95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.446a1 1 0 0 0-.363 1.118l1.286 3.958c.3.922-.755 1.688-1.539 1.118l-3.367-2.446a1 1 0 0 0-1.175 0l-3.366 2.446c-.784.57-1.839-.196-1.54-1.118l1.287-3.958a1 1 0 0 0-.364-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.163a1 1 0 0 0 .95-.69l1.285-3.958Z"/></svg>
+                    <svg class="h-5 w-5 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 0 0 .95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.446a1 1 0 0 0-.363 1.118l1.286 3.958c.3.922-.755 1.688-1.539 1.118l-3.367-2.446a1 1 0 0 0-1.175 0l-3.366 2.446c-.784.57-1.839-.196-1.54-1.118l1.287-3.958a1 1 0 0 0-.364-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.163a1 1 0 0 0 .95-.69l1.285-3.958Z"/></svg>
+                  </div>
+                  <blockquote class="flex-1 text-sm sm:text-base leading-relaxed text-stone-600">
+                    «Замовляв набір свічок на подарунок дружині. Упаковка на рівні, доставка за два дні, а запах "Апельсин і кориця" — просто святковий. Обов'язково повернуся.»
+                  </blockquote>
+                  <figcaption class="flex items-center gap-4 pt-1">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=96&h=96&q=80" alt="Аватар Дмитра" loading="lazy" class="h-12 w-12 rounded-full object-cover ring-2 ring-candle-100" width="48" height="48" />
+                    <div>
+                      <p class="text-sm font-semibold text-stone-900">Дмитро Савчук</p>
+                      <p class="text-xs text-stone-400">Київ · 8 листопада 2026</p>
+                    </div>
+                  </figcaption>
+                </figure>
+              </div>
+
+              <!-- Slide 3 -->
+              <div class="swiper-slide h-auto" role="group" aria-roledescription="слайд" aria-label="3 з 6">
+                <figure class="h-full flex flex-col gap-5 rounded-2xl bg-white p-6 sm:p-8 shadow-sm ring-1 ring-stone-200/70 transition-shadow duration-300 hover:shadow-lg hover:shadow-candle-100">
+                  <div class="flex items-center gap-1 text-candle-500" role="img" aria-label="Рейтинг 5 з 5 зірок">
+                    <svg class="h-5 w-5 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 0 0 .95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.446a1 1 0 0 0-.363 1.118l1.286 3.958c.3.922-.755 1.688-1.539 1.118l-3.367-2.446a1 1 0 0 0-1.175 0l-3.366 2.446c-.784.57-1.839-.196-1.54-1.118l1.287-3.958a1 1 0 0 0-.364-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.163a1 1 0 0 0 .95-.69l1.285-3.958Z"/></svg>
+                    <svg class="h-5 w-5 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 0 0 .95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.446a1 1 0 0 0-.363 1.118l1.286 3.958c.3.922-.755 1.688-1.539 1.118l-3.367-2.446a1 1 0 0 0-1.175 0l-3.366 2.446c-.784.57-1.839-.196-1.54-1.118l1.287-3.958a1 1 0 0 0-.364-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.163a1 1 0 0 0 .95-.69l1.285-3.958Z"/></svg>
+                    <svg class="h-5 w-5 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 0 0 .95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.446a1 1 0 0 0-.363 1.118l1.286 3.958c.3.922-.755 1.688-1.539 1.118l-3.367-2.446a1 1 0 0 0-1.175 0l-3.366 2.446c-.784.57-1.839-.196-1.54-1.118l1.287-3.958a1 1 0 0 0-.364-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.163a1 1 0 0 0 .95-.69l1.285-3.958Z"/></svg>
+                    <svg class="h-5 w-5 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 0 0 .95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.446a1 1 0 0 0-.363 1.118l1.286 3.958c.3.922-.755 1.688-1.539 1.118l-3.367-2.446a1 1 0 0 0-1.175 0l-3.366 2.446c-.784.57-1.839-.196-1.54-1.118l1.287-3.958a1 1 0 0 0-.364-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.163a1 1 0 0 0 .95-.69l1.285-3.958Z"/></svg>
+                    <svg class="h-5 w-5 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 0 0 .95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.446a1 1 0 0 0-.363 1.118l1.286 3.958c.3.922-.755 1.688-1.539 1.118l-3.367-2.446a1 1 0 0 0-1.175 0l-3.366 2.446c-.784.57-1.839-.196-1.54-1.118l1.287-3.958a1 1 0 0 0-.364-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.163a1 1 0 0 0 .95-.69l1.285-3.958Z"/></svg>
+                  </div>
+                  <blockquote class="flex-1 text-sm sm:text-base leading-relaxed text-stone-600">
+                    «Соєвий віск — величезний плюс, у домі малюк, тому екологічність для мене критична. Свічки з лавандою стали нашим вечірнім ритуалом. Дякую за якість!»
+                  </blockquote>
+                  <figcaption class="flex items-center gap-4 pt-1">
+                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=96&h=96&q=80" alt="Аватар Марини" loading="lazy" class="h-12 w-12 rounded-full object-cover ring-2 ring-candle-100" width="48" height="48" />
+                    <div>
+                      <p class="text-sm font-semibold text-stone-900">Марина Ткаченко</p>
+                      <p class="text-xs text-stone-400">Одеса · 3 листопада 2026</p>
+                    </div>
+                  </figcaption>
+                </figure>
+              </div>
+
+              <!-- Slide 4 -->
+              <div class="swiper-slide h-auto" role="group" aria-roledescription="слайд" aria-label="4 з 6">
+                <figure class="h-full flex flex-col gap-5 rounded-2xl bg-white p-6 sm:p-8 shadow-sm ring-1 ring-stone-200/70 transition-shadow duration-300 hover:shadow-lg hover:shadow-candle-100">
+                  <div class="flex items-center gap-1 text-candle-500" role="img" aria-label="Рейтинг 5 з 5 зірок">
+                    <svg class="h-5 w-5 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 0 0 .95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.446a1 1 0 0 0-.363 1.118l1.286 3.958c.3.922-.755 1.688-1.539 1.118l-3.367-2.446a1 1 0 0 0-1.175 0l-3.366 2.446c-.784.57-1.839-.196-1.54-1.118l1.287-3.958a1 1 0 0 0-.364-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.163a1 1 0 0 0 .95-.69l1.285-3.958Z"/></svg>
+                    <svg class="h-5 w-5 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 0 0 .95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.446a1 1 0 0 0-.363 1.118l1.286 3.958c.3.922-.755 1.688-1.539 1.118l-3.367-2.446a1 1 0 0 0-1.175 0l-3.366 2.446c-.784.57-1.839-.196-1.54-1.118l1.287-3.958a1 1 0 0 0-.364-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.163a1 1 0 0 0 .95-.69l1.285-3.958Z"/></svg>
+                    <svg class="h-5 w-5 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 0 0 .95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.446a1 1 0 0 0-.363 1.118l1.286 3.958c.3.922-.755 1.688-1.539 1.118l-3.367-2.446a1 1 0 0 0-1.175 0l-3.366 2.446c-.784.57-1.839-.196-1.54-1.118l1.287-3.958a1 1 0 0 0-.364-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.163a1 1 0 0 0 .95-.69l1.285-3.958Z"/></svg>
+                    <svg class="h-5 w-5 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 0 0 .95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.446a1 1 0 0 0-.363 1.118l1.286 3.958c.3.922-.755 1.688-1.539 1.118l-3.367-2.446a1 1 0 0 0-1.175 0l-3.366 2.446c-.784.57-1.839-.196-1.54-1.118l1.287-3.958a1 1 0 0 0-.364-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.163a1 1 0 0 0 .95-.69l1.285-3.958Z"/></svg>
+                    <svg class="h-5 w-5 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 0 0 .95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.446a1 1 0 0 0-.363 1.118l1.286 3.958c.3.922-.755 1.688-1.539 1.118l-3.367-2.446a1 1 0 0 0-1.175 0l-3.366 2.446c-.784.57-1.839-.196-1.54-1.118l1.287-3.958a1 1 0 0 0-.364-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.163a1 1 0 0 0 .95-.69l1.285-3.958Z"/></svg>
+                  </div>
+                  <blockquote class="flex-1 text-sm sm:text-base leading-relaxed text-stone-600">
+                    «Працюю з дому і завжди запалюю їхню кавову свічку на робочому столі. Тримається рівне полум'я, ґнот не тліє. Співвідношення ціна/якість — топ.»
+                  </blockquote>
+                  <figcaption class="flex items-center gap-4 pt-1">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=96&h=96&q=80" alt="Аватар Андрія" loading="lazy" class="h-12 w-12 rounded-full object-cover ring-2 ring-candle-100" width="48" height="48" />
+                    <div>
+                      <p class="text-sm font-semibold text-stone-900">Андрій Мельник</p>
+                      <p class="text-xs text-stone-400">Харків · 27 жовтня 2026</p>
+                    </div>
+                  </figcaption>
+                </figure>
+              </div>
+
+              <!-- Slide 5 -->
+              <div class="swiper-slide h-auto" role="group" aria-roledescription="слайд" aria-label="5 з 6">
+                <figure class="h-full flex flex-col gap-5 rounded-2xl bg-white p-6 sm:p-8 shadow-sm ring-1 ring-stone-200/70 transition-shadow duration-300 hover:shadow-lg hover:shadow-candle-100">
+                  <div class="flex items-center gap-1 text-candle-500" role="img" aria-label="Рейтинг 5 з 5 зірок">
+                    <svg class="h-5 w-5 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 0 0 .95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.446a1 1 0 0 0-.363 1.118l1.286 3.958c.3.922-.755 1.688-1.539 1.118l-3.367-2.446a1 1 0 0 0-1.175 0l-3.366 2.446c-.784.57-1.839-.196-1.54-1.118l1.287-3.958a1 1 0 0 0-.364-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.163a1 1 0 0 0 .95-.69l1.285-3.958Z"/></svg>
+                    <svg class="h-5 w-5 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 0 0 .95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.446a1 1 0 0 0-.363 1.118l1.286 3.958c.3.922-.755 1.688-1.539 1.118l-3.367-2.446a1 1 0 0 0-1.175 0l-3.366 2.446c-.784.57-1.839-.196-1.54-1.118l1.287-3.958a1 1 0 0 0-.364-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.163a1 1 0 0 0 .95-.69l1.285-3.958Z"/></svg>
+                    <svg class="h-5 w-5 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 0 0 .95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.446a1 1 0 0 0-.363 1.118l1.286 3.958c.3.922-.755 1.688-1.539 1.118l-3.367-2.446a1 1 0 0 0-1.175 0l-3.366 2.446c-.784.57-1.839-.196-1.54-1.118l1.287-3.958a1 1 0 0 0-.364-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.163a1 1 0 0 0 .95-.69l1.285-3.958Z"/></svg>
+                    <svg class="h-5 w-5 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 0 0 .95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.446a1 1 0 0 0-.363 1.118l1.286 3.958c.3.922-.755 1.688-1.539 1.118l-3.367-2.446a1 1 0 0 0-1.175 0l-3.366 2.446c-.784.57-1.839-.196-1.54-1.118l1.287-3.958a1 1 0 0 0-.364-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.163a1 1 0 0 0 .95-.69l1.285-3.958Z"/></svg>
+                    <svg class="h-5 w-5 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 0 0 .95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.446a1 1 0 0 0-.363 1.118l1.286 3.958c.3.922-.755 1.688-1.539 1.118l-3.367-2.446a1 1 0 0 0-1.175 0l-3.366 2.446c-.784.57-1.839-.196-1.54-1.118l1.287-3.958a1 1 0 0 0-.364-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.163a1 1 0 0 0 .95-.69l1.285-3.958Z"/></svg>
+                  </div>
+                  <blockquote class="flex-1 text-sm sm:text-base leading-relaxed text-stone-600">
+                    «Замовляла свічки на весілля подруги — персоналізовані етикетки зробили неймовірно красиво. Гості всі питали, звідки це. Дуже уважна служба підтримки!»
+                  </blockquote>
+                  <figcaption class="flex items-center gap-4 pt-1">
+                    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=96&h=96&q=80" alt="Аватар Ірини" loading="lazy" class="h-12 w-12 rounded-full object-cover ring-2 ring-candle-100" width="48" height="48" />
+                    <div>
+                      <p class="text-sm font-semibold text-stone-900">Ірина Гнатюк</p>
+                      <p class="text-xs text-stone-400">Вінниця · 21 жовтня 2026</p>
+                    </div>
+                  </figcaption>
+                </figure>
+              </div>
+
+              <!-- Slide 6 -->
+              <div class="swiper-slide h-auto" role="group" aria-roledescription="слайд" aria-label="6 з 6">
+                <figure class="h-full flex flex-col gap-5 rounded-2xl bg-white p-6 sm:p-8 shadow-sm ring-1 ring-stone-200/70 transition-shadow duration-300 hover:shadow-lg hover:shadow-candle-100">
+                  <div class="flex items-center gap-1 text-candle-500" role="img" aria-label="Рейтинг 5 з 5 зірок">
+                    <svg class="h-5 w-5 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 0 0 .95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.446a1 1 0 0 0-.363 1.118l1.286 3.958c.3.922-.755 1.688-1.539 1.118l-3.367-2.446a1 1 0 0 0-1.175 0l-3.366 2.446c-.784.57-1.839-.196-1.54-1.118l1.287-3.958a1 1 0 0 0-.364-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.163a1 1 0 0 0 .95-.69l1.285-3.958Z"/></svg>
+                    <svg class="h-5 w-5 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 0 0 .95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.446a1 1 0 0 0-.363 1.118l1.286 3.958c.3.922-.755 1.688-1.539 1.118l-3.367-2.446a1 1 0 0 0-1.175 0l-3.366 2.446c-.784.57-1.839-.196-1.54-1.118l1.287-3.958a1 1 0 0 0-.364-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.163a1 1 0 0 0 .95-.69l1.285-3.958Z"/></svg>
+                    <svg class="h-5 w-5 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 0 0 .95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.446a1 1 0 0 0-.363 1.118l1.286 3.958c.3.922-.755 1.688-1.539 1.118l-3.367-2.446a1 1 0 0 0-1.175 0l-3.366 2.446c-.784.57-1.839-.196-1.54-1.118l1.287-3.958a1 1 0 0 0-.364-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.163a1 1 0 0 0 .95-.69l1.285-3.958Z"/></svg>
+                    <svg class="h-5 w-5 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 0 0 .95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.446a1 1 0 0 0-.363 1.118l1.286 3.958c.3.922-.755 1.688-1.539 1.118l-3.367-2.446a1 1 0 0 0-1.175 0l-3.366 2.446c-.784.57-1.839-.196-1.54-1.118l1.287-3.958a1 1 0 0 0-.364-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.163a1 1 0 0 0 .95-.69l1.285-3.958Z"/></svg>
+                    <svg class="h-5 w-5 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 0 0 .95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.446a1 1 0 0 0-.363 1.118l1.286 3.958c.3.922-.755 1.688-1.539 1.118l-3.367-2.446a1 1 0 0 0-1.175 0l-3.366 2.446c-.784.57-1.839-.196-1.54-1.118l1.287-3.958a1 1 0 0 0-.364-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.163a1 1 0 0 0 .95-.69l1.285-3.958Z"/></svg>
+                  </div>
+                  <blockquote class="flex-1 text-sm sm:text-base leading-relaxed text-stone-600">
+                    «Аромат "Сосна та амбра" працює навіть після того, як свічка погашена. Цікаво, що у CandleSvit підходить навіть для чутливого нюху — ніякої хімії, тільки натуральні олії.»
+                  </blockquote>
+                  <figcaption class="flex items-center gap-4 pt-1">
+                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=96&h=96&q=80" alt="Аватара Олега" loading="lazy" class="h-12 w-12 rounded-full object-cover ring-2 ring-candle-100" width="48" height="48" />
+                    <div>
+                      <p class="text-sm font-semibold text-stone-900">Олег Кравець</p>
+                      <p class="text-xs text-stone-400">Дніпро · 15 жовтня 2026</p>
+                    </div>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+
+          <!-- Navigation arrows -->
+          <button type="button" class="reviews-prev absolute top-1/2 -translate-y-1/2 -left-3 sm:-left-6 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white text-candle-600 shadow-md ring-1 ring-stone-200 transition-all duration-200 hover:bg-candle-500 hover:text-white hover:shadow-lg active:scale-95" aria-label="Попередній відгук">
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5"/></svg>
+          </button>
+          <button type="button" class="reviews-next absolute top-1/2 -translate-y-1/2 -right-3 sm:-right-6 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white text-candle-600 shadow-md ring-1 ring-stone-200 transition-all duration-200 hover:bg-candle-500 hover:text-white hover:shadow-lg active:scale-95" aria-label="Наступний відгук">
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/></svg>
+          </button>
+
+          <!-- Pagination -->
+          <div class="reviews-pagination mt-8 flex justify-center gap-2"></div>
+        </div>
+      </div>
+    </section>
+
   <section
     class="mx-auto mt-12 w-full max-w-3xl rounded-2xl bg-white p-5 text-left text-slate-900 shadow-xl sm:p-8"
     aria-labelledby="feedback-title"
@@ -451,6 +629,9 @@
     </div>
   </dialog>
 
+  
+
+
   <footer class="site-footer mt-12 bg-[#2c221e] px-4 py-12 text-[#f5efe6] sm:px-6 lg:px-8">
     <div class="mx-auto flex max-w-7xl flex-col items-center gap-6 md:flex-row md:flex-wrap md:justify-between">
       <section aria-labelledby="footer-brand-title">
@@ -515,3 +696,15 @@
   <script src="js/cart.js" defer></script>
   <script src="js/quiz.js" defer></script>
   <script src="js/validation.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5/dist/fancybox/fancybox.umd.js"></script>
+  <script src="js/script.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0"></script>
+  <script>
+    const typed = new Typed('#typed-text', {
+      strings: ['Найкращі аромати саме для тебе.', 'Свічки на будь-яку подію.', 'Затишна атмосфера.'],
+      typeSpeed: 50,
+      backSpeed: 30,
+      loop: true
+    });
+  </script>
