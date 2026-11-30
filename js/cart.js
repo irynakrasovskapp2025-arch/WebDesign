@@ -33,6 +33,20 @@ function addProductToCart(productId) {
   const product = products[productId];
   if (!product) return;
 
+  addCartEntry(product);
+}
+
+function addCartEntry(product) {
+  if (!product
+    || typeof product.id !== "string"
+    || typeof product.name !== "string"
+    || typeof product.description !== "string"
+    || !Number.isSafeInteger(product.price)
+    || product.price < 0) {
+    console.error("[CandleSvit] Не вдалося додати товар до кошика: некоректні дані.");
+    return;
+  }
+
   const entry = cart.get(product.id);
   if (entry) {
     entry.quantity += 1;
@@ -77,14 +91,7 @@ function updateCart() {
 
   for (const { product, quantity } of entries) {
     const item = document.createElement("li");
-    item.className = "cart-item";
-
-    const image = document.createElement("img");
-    image.className = "cart-item-image";
-    image.src = product.image;
-    image.alt = product.imageAlt;
-    image.loading = "lazy";
-    image.decoding = "async";
+    item.className = product.image ? "cart-item" : "cart-item cart-item-custom";
 
     const details = document.createElement("div");
     details.className = "cart-item-details";
@@ -134,7 +141,18 @@ function updateCart() {
 
     controls.append(decreaseButton, quantityLabel, increaseButton, removeButton);
     details.append(name, description, itemPrice, controls);
-    item.append(image, details);
+
+    if (product.image) {
+      const image = document.createElement("img");
+      image.className = "cart-item-image";
+      image.src = product.image;
+      image.alt = product.imageAlt;
+      image.loading = "lazy";
+      image.decoding = "async";
+      item.append(image);
+    }
+
+    item.append(details);
     cartItemsList.append(item);
   }
 }
@@ -207,7 +225,17 @@ productDialogAdd.addEventListener("click", () => {
 });
 
 document.addEventListener("candle:add-to-cart", (event) => {
-  addProductToCart(event.detail.productId);
+  if (typeof event.detail?.productId === "string") {
+    addProductToCart(event.detail.productId);
+    return;
+  }
+
+  if (event.detail?.product) {
+    addCartEntry(event.detail.product);
+    return;
+  }
+
+  console.error("[CandleSvit] Не вдалося додати товар до кошика: відсутні дані товару.");
 });
 
 updateCart();

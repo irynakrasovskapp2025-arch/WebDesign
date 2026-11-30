@@ -26,7 +26,7 @@
       <nav class="hidden flex-1 items-center justify-center md:flex" aria-label="Головна навігація">
         <ul class="flex items-center gap-3 lg:gap-6">
           <li><a class="rounded-lg px-2 py-2 text-sm font-medium text-[#2c221e] transition-colors hover:text-[#8c6239] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8c6239] focus-visible:ring-offset-2" href="#catalog">Каталог</a></li>
-          <li><a class="rounded-lg px-2 py-2 text-sm font-medium text-[#2c221e] transition-colors hover:text-[#8c6239] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8c6239] focus-visible:ring-offset-2" href="#quiz">Конструктор</a></li>
+          <li><a class="rounded-lg px-2 py-2 text-sm font-medium text-[#2c221e] transition-colors hover:text-[#8c6239] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8c6239] focus-visible:ring-offset-2" href="#candle-builder">Конструктор</a></li>
           <li><a class="rounded-lg px-2 py-2 text-sm font-medium text-[#2c221e] transition-colors hover:text-[#8c6239] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8c6239] focus-visible:ring-offset-2" href="#advantages">Про бренд</a></li>
           <li><a class="rounded-lg px-2 py-2 text-sm font-medium text-[#2c221e] transition-colors hover:text-[#8c6239] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8c6239] focus-visible:ring-offset-2" href="#reviews">Відгуки</a></li>
           <li><a class="rounded-lg px-2 py-2 text-sm font-medium text-[#2c221e] transition-colors hover:text-[#8c6239] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8c6239] focus-visible:ring-offset-2" href="#contact">Контакти</a></li>
@@ -229,6 +229,116 @@
           <blockquote class="testimonial-text">«Замовляла подарунковий set. Пакування преміальне, а соєвий віск горить дуже довго.»</blockquote>
           <p class="testimonial-author">— Олена К.</p>
         </article>
+      </div>
+    </section>
+
+    <section class="mb-12 max-w-full sm:mb-16" id="candle-builder" data-candle-builder aria-labelledby="candle-builder-title">
+      <div class="rounded-2xl border border-[#e8dfd6] bg-white p-5 shadow-[0_4px_16px_rgba(44,34,30,0.04)] sm:p-8 lg:p-10">
+        <div class="mb-8 max-w-3xl">
+          <p class="mb-2 text-sm font-semibold uppercase tracking-wide text-[#8c6239]">Персоналізуйте свій затишок</p>
+          <h2 class="text-2xl leading-[1.15] text-[#2c221e] sm:text-3xl md:text-4xl" id="candle-builder-title">Створи свою свічку</h2>
+          <p class="mt-3 text-sm leading-6 text-[#5a4e48] sm:text-base">Оберіть колір, розмір, аромат і деталі — жодних параметрів не потрібно вводити вручну.</p>
+        </div>
+
+        <form id="candle-builder-form" aria-label="Параметри власної свічки" autocomplete="off" class="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start lg:gap-10">
+          <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+            <fieldset class="min-w-0 sm:col-span-2" data-candle-group="color" aria-describedby="candle-color-error">
+              <legend class="mb-3 text-sm font-semibold text-[#2c221e]">Колір свічки</legend>
+              <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+                <label for="candle-color-white" class="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-[#e8dfd6] px-3 py-2 text-sm text-[#2c221e] transition-colors hover:border-[#8c6239] focus-within:ring-2 focus-within:ring-[#8c6239] focus-within:ring-offset-2 has-[:checked]:border-[#8c6239] has-[:checked]:bg-[#f5efe6]">
+                  <input class="h-4 w-4 shrink-0 accent-[#8c6239] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8c6239] focus-visible:ring-offset-2" id="candle-color-white" name="candle-color" data-candle-field="color" type="radio" value="white" required>
+                  <span class="h-5 w-5 shrink-0 rounded-full border border-[#e8dfd6] bg-white" aria-hidden="true"></span>
+                  <span>Білий</span>
+                </label>
+                <label for="candle-color-cream" class="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-[#e8dfd6] px-3 py-2 text-sm text-[#2c221e] transition-colors hover:border-[#8c6239] focus-within:ring-2 focus-within:ring-[#8c6239] focus-within:ring-offset-2 has-[:checked]:border-[#8c6239] has-[:checked]:bg-[#f5efe6]">
+                  <input class="h-4 w-4 shrink-0 accent-[#8c6239] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8c6239] focus-visible:ring-offset-2" id="candle-color-cream" name="candle-color" data-candle-field="color" type="radio" value="cream" required>
+                  <span class="h-5 w-5 shrink-0 rounded-full border border-[#e8dfd6] bg-[#f5efe6]" aria-hidden="true"></span>
+                  <span>Кремовий</span>
+                </label>
+                <label for="candle-color-pink" class="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-[#e8dfd6] px-3 py-2 text-sm text-[#2c221e] transition-colors hover:border-[#8c6239] focus-within:ring-2 focus-within:ring-[#8c6239] focus-within:ring-offset-2 has-[:checked]:border-[#8c6239] has-[:checked]:bg-[#f5efe6]">
+                  <input class="h-4 w-4 shrink-0 accent-[#8c6239] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8c6239] focus-visible:ring-offset-2" id="candle-color-pink" name="candle-color" data-candle-field="color" type="radio" value="pink" required>
+                  <span class="h-5 w-5 shrink-0 rounded-full border border-[#e8dfd6] bg-[#dca7a1]" aria-hidden="true"></span>
+                  <span>Рожевий</span>
+                </label>
+                <label for="candle-color-green" class="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-[#e8dfd6] px-3 py-2 text-sm text-[#2c221e] transition-colors hover:border-[#8c6239] focus-within:ring-2 focus-within:ring-[#8c6239] focus-within:ring-offset-2 has-[:checked]:border-[#8c6239] has-[:checked]:bg-[#f5efe6]">
+                  <input class="h-4 w-4 shrink-0 accent-[#8c6239] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8c6239] focus-visible:ring-offset-2" id="candle-color-green" name="candle-color" data-candle-field="color" type="radio" value="green" required>
+                  <span class="h-5 w-5 shrink-0 rounded-full border border-[#e8dfd6] bg-[#879276]" aria-hidden="true"></span>
+                  <span>Зелений</span>
+                </label>
+              </div>
+              <p class="mt-1.5 text-sm text-red-700" id="candle-color-error" data-candle-error="color" aria-live="polite" aria-atomic="true" hidden></p>
+            </fieldset>
+            <div>
+              <label for="candle-size" class="mb-2 block text-sm font-semibold text-[#2c221e]">Розмір</label>
+              <select class="min-h-12 w-full rounded-xl border border-[#e8dfd6] bg-white px-3 text-sm text-[#2c221e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8c6239] focus-visible:ring-offset-2 aria-invalid:border-red-500 aria-invalid:focus-visible:ring-red-500" id="candle-size" name="size" data-candle-field="size" aria-describedby="candle-size-error" aria-invalid="false" required>
+                <option value="" selected disabled>Оберіть розмір</option>
+                <option value="small">Малий</option>
+                <option value="medium">Середній</option>
+                <option value="large">Великий</option>
+              </select>
+              <p class="mt-1.5 text-sm text-red-700" id="candle-size-error" data-candle-error="size" aria-live="polite" aria-atomic="true" hidden></p>
+            </div>
+            <div>
+              <label for="candle-scent" class="mb-2 block text-sm font-semibold text-[#2c221e]">Аромат</label>
+              <select class="min-h-12 w-full rounded-xl border border-[#e8dfd6] bg-white px-3 text-sm text-[#2c221e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8c6239] focus-visible:ring-offset-2 aria-invalid:border-red-500 aria-invalid:focus-visible:ring-red-500" id="candle-scent" name="scent" data-candle-field="scent" aria-describedby="candle-scent-error" aria-invalid="false" required>
+                <option value="" selected disabled>Оберіть аромат</option>
+                <option value="none">Без аромату</option>
+                <option value="cherry">Вишня</option>
+                <option value="black-sea">Чорне море</option>
+                <option value="caramel">Карамель</option>
+                <option value="mandarin">Мандарин</option>
+                <option value="banana">Банан</option>
+                <option value="pineapple">Ананас</option>
+              </select>
+              <p class="mt-1.5 text-sm text-red-700" id="candle-scent-error" data-candle-error="scent" aria-live="polite" aria-atomic="true" hidden></p>
+            </div>
+            <div>
+              <label for="candle-vessel" class="mb-2 block text-sm font-semibold text-[#2c221e]">Посудина</label>
+              <select class="min-h-12 w-full rounded-xl border border-[#e8dfd6] bg-white px-3 text-sm text-[#2c221e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8c6239] focus-visible:ring-offset-2 aria-invalid:border-red-500 aria-invalid:focus-visible:ring-red-500" id="candle-vessel" name="vessel" data-candle-field="vessel" aria-describedby="candle-vessel-error" aria-invalid="false" required>
+                <option value="" selected disabled>Оберіть посудину</option>
+                <option value="none">Без посудини</option>
+                <option value="glass">Скляна</option>
+                <option value="ceramic">Керамічна</option>
+              </select>
+              <p class="mt-1.5 text-sm text-red-700" id="candle-vessel-error" data-candle-error="vessel" aria-live="polite" aria-atomic="true" hidden></p>
+            </div>
+            <div>
+              <label for="candle-shape" class="mb-2 block text-sm font-semibold text-[#2c221e]">Форма</label>
+              <select class="min-h-12 w-full rounded-xl border border-[#e8dfd6] bg-white px-3 text-sm text-[#2c221e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8c6239] focus-visible:ring-offset-2 aria-invalid:border-red-500 aria-invalid:focus-visible:ring-red-500" id="candle-shape" name="shape" data-candle-field="shape" aria-describedby="candle-shape-error" aria-invalid="false" required>
+                <option value="" selected disabled>Оберіть форму</option>
+                <option value="cylinder">Циліндрична</option>
+                <option value="square">Квадратна</option>
+                <option value="bear">Ведмедик</option>
+                <option value="heart">Серце</option>
+                <option value="cupcake">Кекс</option>
+              </select>
+              <p class="mt-1.5 text-sm text-red-700" id="candle-shape-error" data-candle-error="shape" aria-live="polite" aria-atomic="true" hidden></p>
+            </div>
+            <fieldset class="min-w-0" data-candle-group="giftWrap">
+              <legend class="mb-2 text-sm font-semibold text-[#2c221e]">Подарункове пакування</legend>
+              <label for="gift-wrap" class="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-[#e8dfd6] px-3 py-2 text-sm text-[#2c221e] focus-within:ring-2 focus-within:ring-[#8c6239] focus-within:ring-offset-2">
+                <input class="h-4 w-4 accent-[#8c6239] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8c6239] focus-visible:ring-offset-2" id="gift-wrap" name="gift-wrap" data-candle-field="giftWrap" type="checkbox" aria-describedby="gift-wrap-error">
+                <span>Потрібне (+50 грн)</span>
+              </label>
+              <p class="mt-1.5 text-sm text-red-700" id="gift-wrap-error" data-candle-error="giftWrap" aria-live="polite" aria-atomic="true" hidden></p>
+            </fieldset>
+          </div>
+
+          <aside class="space-y-4 rounded-2xl bg-[#f5efe6] p-5 sm:p-6" aria-labelledby="candle-summary-title">
+            <h3 class="text-xl text-[#2c221e]" id="candle-summary-title">Ваша свічка</h3>
+            <div class="rounded-xl border border-[#e8dfd6] bg-white p-4" aria-live="polite" aria-atomic="true">
+              <p class="text-sm font-semibold text-[#2c221e]">Короткий опис</p>
+              <p class="mt-2 text-sm leading-6 text-[#5a4e48]" id="candle-summary" data-candle-output="summary">Оберіть параметри, щоб побачити ціну</p>
+            </div>
+            <div class="flex items-center justify-between gap-3 border-t border-[#e8dfd6] pt-4">
+              <span class="text-sm font-medium text-[#2c221e]">Підсумкова вартість</span>
+              <strong class="whitespace-nowrap text-lg text-[#2c221e]" id="total-price" data-candle-output="price" aria-live="polite" aria-atomic="true">— грн</strong>
+            </div>
+            <p class="text-sm text-red-700" id="error-message" data-candle-output="error" role="alert" aria-live="assertive" aria-atomic="true" hidden></p>
+            <p class="text-sm font-medium text-[#2c221e]" id="order-status" data-candle-output="status" role="status" aria-live="polite" aria-atomic="true" hidden></p>
+            <button class="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-[#8c6239] px-5 py-3 text-base font-semibold text-white transition-colors hover:bg-[#724f2d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8c6239] focus-visible:ring-offset-2 active:bg-[#5f4226]" data-candle-submit type="submit">Додати до кошика</button>
+          </aside>
+        </form>
       </div>
     </section>
 
@@ -497,6 +607,9 @@
       Заповніть форму — перед відправленням перевіримо введені дані.
     </p>
 
+
+    
+
     <form
       action="/contact"
       method="post"
@@ -679,7 +792,7 @@
         <h2 class="mb-4 text-base font-semibold text-white" id="footer-navigation-title">Навігація</h2>
         <ul class="grid gap-3 text-sm">
           <li><a class="rounded-sm text-gray-200 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300" href="#catalog">Каталог</a></li>
-          <li><a class="rounded-lg text-gray-200 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300" href="#quiz">Конструктор свічок</a></li>
+          <li><a class="rounded-lg text-gray-200 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300" href="#candle-builder">Конструктор свічок</a></li>
           <li><a class="rounded-sm text-gray-200 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300" href="#advantages">Про бренд</a></li>
           <li><a class="rounded-sm text-gray-200 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300" href="#reviews">Відгуки</a></li>
         </ul>
@@ -726,6 +839,7 @@
   </footer>
 
   <script src="js/cart.js" defer></script>
+  <script src="js/candle-builder.js" defer></script>
   <script src="js/quiz.js" defer></script>
   <script src="js/validation.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
