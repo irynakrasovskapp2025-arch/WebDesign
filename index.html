@@ -216,8 +216,6 @@
       </div>
     </section>
 
-  
-
     <section class="mb-12 max-w-full sm:mb-16" id="candle-builder" data-candle-builder aria-labelledby="candle-builder-title">
       <div class="rounded-2xl border border-[#e8dfd6] bg-white p-5 shadow-[0_4px_16px_rgba(44,34,30,0.04)] sm:p-8 lg:p-10">
         <div class="mb-8 max-w-3xl">
@@ -258,9 +256,9 @@
               <label for="candle-size" class="mb-2 block text-sm font-semibold text-[#2c221e]">Розмір</label>
               <select class="min-h-12 w-full rounded-xl border border-[#e8dfd6] bg-white px-3 text-sm text-[#2c221e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8c6239] focus-visible:ring-offset-2 aria-invalid:border-red-500 aria-invalid:focus-visible:ring-red-500" id="candle-size" name="size" data-candle-field="size" aria-describedby="candle-size-error" aria-invalid="false" required>
                 <option value="" selected disabled>Оберіть розмір</option>
-                <option value="small">Малий</option>
-                <option value="medium">Середній</option>
-                <option value="large">Великий</option>
+                <option value="small">Малий (приблизно 100 г)</option>
+                <option value="medium">Середній (приблизно 150 г)</option>
+                <option value="large">Великий (приблизно 300 г)</option>
               </select>
               <p class="mt-1.5 text-sm text-red-700" id="candle-size-error" data-candle-error="size" aria-live="polite" aria-atomic="true" hidden></p>
             </div>
@@ -317,12 +315,17 @@
               <p class="mt-2 text-sm leading-6 text-[#5a4e48]" id="candle-summary" data-candle-output="summary">Оберіть параметри, щоб побачити ціну</p>
             </div>
             <div class="flex items-center justify-between gap-3 border-t border-[#e8dfd6] pt-4">
-              <span class="text-sm font-medium text-[#2c221e]">Підсумкова вартість</span>
+              <span class="text-sm font-medium text-[#2c221e]" data-candle-price-label>Підсумкова вартість (1 шт)</span>
               <strong class="whitespace-nowrap text-lg text-[#2c221e]" id="total-price" data-candle-output="price" aria-live="polite" aria-atomic="true">— грн</strong>
             </div>
             <p class="text-sm text-red-700" id="error-message" data-candle-output="error" role="alert" aria-live="assertive" aria-atomic="true" hidden></p>
             <p class="text-sm font-medium text-[#2c221e]" id="order-status" data-candle-output="status" role="status" aria-live="polite" aria-atomic="true" hidden></p>
-            <button class="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-[#8c6239] px-5 py-3 text-base font-semibold text-white transition-colors hover:bg-[#724f2d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8c6239] focus-visible:ring-offset-2 active:bg-[#5f4226]" data-candle-submit type="submit">Додати до кошика</button>
+            <div>
+              <label for="candle-quantity" class="mb-2 block text-sm font-semibold text-[#2c221e]">Кількість</label>
+              <input class="min-h-12 w-full rounded-xl border border-[#e8dfd6] bg-white px-3 text-sm text-[#2c221e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8c6239] focus-visible:ring-offset-2" id="candle-quantity" name="quantity" data-candle-quantity type="number" min="1" max="30" step="1" value="1" aria-describedby="candle-quantity-error">
+              <p class="mt-1.5 text-sm text-red-700" id="candle-quantity-error" data-candle-quantity-error aria-live="polite" aria-atomic="true" hidden></p>
+            </div>
+            <button class="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-[#8c6239] px-5 py-3 text-base font-semibold text-white transition-colors hover:bg-[#724f2d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8c6239] focus-visible:ring-offset-2 active:bg-[#5f4226] disabled:cursor-not-allowed disabled:bg-[#b9ada1] disabled:text-white" data-candle-submit type="submit" disabled>Додати до кошика</button>
           </aside>
         </form>
       </div>

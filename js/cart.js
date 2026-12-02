@@ -36,22 +36,25 @@ function addProductToCart(productId) {
   addCartEntry(product);
 }
 
-function addCartEntry(product) {
+function addCartEntry(product, quantity = 1) {
   if (!product
     || typeof product.id !== "string"
     || typeof product.name !== "string"
     || typeof product.description !== "string"
     || !Number.isSafeInteger(product.price)
-    || product.price < 0) {
+    || product.price < 0
+    || !Number.isSafeInteger(quantity)
+    || quantity < 1
+    || quantity > 30) {
     console.error("[CandleSvit] Не вдалося додати товар до кошика: некоректні дані.");
     return;
   }
 
   const entry = cart.get(product.id);
   if (entry) {
-    entry.quantity += 1;
+    entry.quantity = Math.min(30, entry.quantity + quantity);
   } else {
-    cart.set(product.id, { product, quantity: 1 });
+    cart.set(product.id, { product, quantity });
   }
 
   updateCart();
@@ -184,7 +187,7 @@ cartItemsList.addEventListener("click", (event) => {
   if (!entry) return;
 
   if (button.dataset.action === "increase") {
-    entry.quantity += 1;
+    if (entry.quantity < 30) entry.quantity += 1;
   } else if (button.dataset.action === "decrease") {
     entry.quantity -= 1;
     if (entry.quantity === 0) cart.delete(button.dataset.productId);
@@ -231,7 +234,7 @@ document.addEventListener("candle:add-to-cart", (event) => {
   }
 
   if (event.detail?.product) {
-    addCartEntry(event.detail.product);
+    addCartEntry(event.detail.product, event.detail.quantity);
     return;
   }
 

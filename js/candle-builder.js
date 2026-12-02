@@ -110,6 +110,9 @@
     const errorOutput = root.querySelector('[data-candle-output="error"]');
     const statusOutput = root.querySelector('[data-candle-output="status"]');
     const submitButton = root.querySelector("[data-candle-submit]");
+    const quantityInput = root.querySelector("[data-candle-quantity]");
+    const quantityError = root.querySelector("[data-candle-quantity-error]");
+    const priceLabel = root.querySelector("[data-candle-price-label]");
     const setupProblems = [];
 
     if (!(form instanceof HTMLFormElement)) setupProblems.push("форму конструктора");
@@ -118,6 +121,9 @@
     if (!(errorOutput instanceof HTMLElement)) setupProblems.push("область помилок");
     if (!(statusOutput instanceof HTMLElement)) setupProblems.push("область статусу");
     if (!(submitButton instanceof HTMLButtonElement)) setupProblems.push("кнопку замовлення");
+    if (!(quantityInput instanceof HTMLInputElement) || quantityInput.type !== "number") setupProblems.push("поле кількості");
+    if (!(quantityError instanceof HTMLElement)) setupProblems.push("повідомлення про помилку кількості");
+    if (!(priceLabel instanceof HTMLElement)) setupProblems.push("підпис підсумкової вартості");
 
     const fields = fieldDefinitions.map((definition) => {
       const controls = [...root.querySelectorAll(`[data-candle-field="${definition.key}"]`)];
@@ -185,6 +191,23 @@
         && price <= MAX_TOTAL_PRICE;
     }
 
+    function getQuantity() {
+      const quantity = Number(quantityInput.value);
+      return Number.isSafeInteger(quantity) && quantity >= 1 && quantity <= 30
+        ? quantity
+        : null;
+    }
+
+    function updateQuantityError(quantity) {
+      const invalid = quantity === null;
+      priceLabel.textContent = `Підсумкова вартість (${quantity === null ? "—" : quantity} шт)`;
+      quantityError.textContent = invalid
+        ? "Вкажіть кількість від 1 до 30."
+        : "";
+      quantityError.hidden = !invalid;
+      quantityInput.setAttribute("aria-invalid", String(invalid));
+    }
+
     function updateFieldError(field, value, option) {
       const invalid = !option;
       const shouldShow = invalid && (submitAttempted || value !== "");
@@ -205,6 +228,9 @@
     }
 
     function renderCandle() {
+      const quantity = getQuantity();
+      updateQuantityError(quantity);
+
       const selections = fields.map((field) => {
         const value = getValue(field);
         const option = field.table.get(value);
@@ -225,6 +251,8 @@
           ? "Перевірте вибрані параметри та заповніть поля перед замовленням."
           : "";
         errorOutput.hidden = !shouldShowGlobalError;
+        submitButton.disabled = true;
+        submitButton.textContent = "Додати до кошика";
         return null;
       }
 
@@ -234,18 +262,39 @@
         priceOutput.textContent = "— грн";
         errorOutput.textContent = "Не вдалося перевірити вартість. Оновіть сторінку або спробуйте пізніше.";
         errorOutput.hidden = false;
+        submitButton.disabled = true;
+        submitButton.textContent = "Додати до кошика";
         return null;
       }
 
-      const totalPrice = prices.reduce((sum, price) => sum + price, 0);
-      if (!Number.isFinite(totalPrice)
-        || !Number.isSafeInteger(totalPrice)
-        || totalPrice < BASE_PRICE
-        || totalPrice > MAX_TOTAL_PRICE) {
+      const unitPrice = prices.reduce((sum, price) => sum + price, 0);
+      if (!Number.isFinite(unitPrice)
+        || !Number.isSafeInteger(unitPrice)
+        || unitPrice < BASE_PRICE
+        || unitPrice > MAX_TOTAL_PRICE) {
         summaryOutput.textContent = INITIAL_HINT;
         priceOutput.textContent = "— грн";
         errorOutput.textContent = "Не вдалося перевірити вартість. Оновіть сторінку або спробуйте пізніше.";
         errorOutput.hidden = false;
+        submitButton.disabled = true;
+        submitButton.textContent = "Додати до кошика";
+        return null;
+      }
+
+      if (quantity === null) {
+        submitButton.disabled = true;
+        submitButton.textContent = "Додати до кошика";
+        return null;
+      }
+
+      const totalPrice = unitPrice * quantity;
+      if (!Number.isSafeInteger(totalPrice)) {
+        summaryOutput.textContent = INITIAL_HINT;
+        priceOutput.textContent = "— грн";
+        errorOutput.textContent = "Не вдалося перевірити вартість. Оновіть сторінку або спробуйте пізніше.";
+        errorOutput.hidden = false;
+        submitButton.disabled = true;
+        submitButton.textContent = "Додати до кошика";
         return null;
       }
 
@@ -255,14 +304,19 @@
       priceOutput.textContent = `${new Intl.NumberFormat("uk-UA").format(totalPrice)} грн`;
       errorOutput.textContent = "";
       errorOutput.hidden = true;
-      return { totalPrice, selections };
+      submitButton.disabled = false;
+      submitButton.textContent = "Додати до кошика";
+      return { unitPrice, totalPrice, selections };
     }
 
-    form.addEventListener("change", (event) => {
-      if (!fields.some((field) => field.controls.includes(event.target))) return;
+    function handleFormUpdate() {
       statusOutput.hidden = true;
+      submitButton.textContent = "Додати до кошика";
       renderCandle();
-    });
+    }
+
+    form.addEventListener("change", handleFormUpdate);
+    form.addEventListener("input", handleFormUpdate);
 
     form.addEventListener("submit", (event) => {
       event.preventDefault();
@@ -284,16 +338,24 @@
       const productId = `custom-candle-${candle.selections.map(({ value }) => value).join("-")}`;
       document.dispatchEvent(new CustomEvent("candle:add-to-cart", {
         detail: {
+          quantity: getQuantity(),
           product: {
             id: productId,
             name: "Свічка на замовлення",
             description: summaryOutput.textContent,
-            price: candle.totalPrice
+            price: candle.unitPrice
           }
         }
       }));
-      statusOutput.textContent = `Свічку додано до кошика. Вартість — ${priceOutput.textContent}.`;
+      statusOutput.textContent = "Свічку додано до кошика.";
       statusOutput.hidden = false;
+
+      form.reset();
+      submitAttempted = false;
+      quantityInput.value = "1";
+      renderCandle();
+      submitButton.textContent = "Додано до кошика";
+      submitButton.disabled = true;
     });
 
     renderCandle();
