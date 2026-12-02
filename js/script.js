@@ -49,3 +49,16 @@ Fancybox.bind('[data-fancybox="coffee-gallery"]', {
     },
   },
 });
+
+if (document.getElementById('typed-text') && typeof Typed !== 'undefined') {
+  new Typed('#typed-text', {
+    strings: [
+      'Найкращі аромати саме для тебе.',
+      'Свічки на будь-яку подію.',
+      'Затишна атмосфера.',
+    ],
+    typeSpeed: 50,
+    backSpeed: 30,
+    loop: true,
+  });
+}
