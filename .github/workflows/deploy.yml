@@ -1,24 +1,22 @@
-name: Deploy to Vercel
+name: CI/CD Production Deploy
 
 on:
   push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: vercel-${{ github.ref }}
+  group: vercel-production
   cancel-in-progress: true
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
     env:
-      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-      VERCEL_ENV: ${{ github.ref == 'refs/heads/main' && 'production' || 'preview' }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -31,13 +29,15 @@ jobs:
       - name: Install Vercel CLI
         run: npm install --global vercel@latest
 
-      - name: Pull Vercel project settings
-        run: vercel pull --yes --environment="$VERCEL_ENV" --token="$VERCEL_TOKEN"
+      - name: Verify Vercel project link
+        run: |
+          if [ ! -f .vercel/project.json ]; then
+            echo "::error::Vercel project is not linked. Run 'npx vercel link' locally and commit .vercel/project.json."
+            exit 1
+          fi
 
-      - name: Deploy production
-        if: github.ref == 'refs/heads/main'
-        run: vercel deploy --yes --prod --token="$VERCEL_TOKEN"
+      - name: Pull Vercel production settings
+        run: vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
 
-      - name: Deploy preview
-        if: github.ref != 'refs/heads/main'
-        run: vercel deploy --yes --token="$VERCEL_TOKEN"
+      - name: Deploy to Vercel Production
+        run: vercel deploy --prod --yes --token="$VERCEL_TOKEN"
