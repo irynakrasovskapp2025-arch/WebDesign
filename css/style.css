@@ -133,6 +133,20 @@ button {
   line-height: 1;
 }
 
+.icon.fa-solid::before {
+  content: var(--fa);
+}
+
+.fa-basket-shopping { --fa: "\f291"; }
+.fa-xmark { --fa: "\f00d"; }
+.fa-wand-magic-sparkles { --fa: "\e2ca"; }
+.fa-seedling { --fa: "\f4d8"; }
+.fa-leaf { --fa: "\f06c"; }
+.fa-droplet { --fa: "\f043"; }
+.fa-recycle { --fa: "\f1b8"; }
+.fa-fire-flame-curved { --fa: "\f7e4"; }
+.fa-cart-plus { --fa: "\f217"; }
+
 .icon--section {
   --icon-size: 22px;
   --icon-color: var(--color-accent-warm);

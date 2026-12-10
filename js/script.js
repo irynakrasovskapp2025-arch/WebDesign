@@ -1,6 +1,30 @@
 const reviewsCarousel = document.querySelector('.reviews-swiper');
 
-const initializeReviewsCarousel = () => {
+const loadStylesheet = (href) => new Promise((resolve, reject) => {
+  const link = document.createElement('link');
+  link.rel = 'stylesheet';
+  link.href = href;
+  link.addEventListener('load', resolve, { once: true });
+  link.addEventListener('error', () => reject(new Error(`Unable to load stylesheet: ${href}`)), { once: true });
+  const firstLocalStylesheet = document.querySelector('link[rel="stylesheet"][href^="css/"]');
+  document.head.insertBefore(link, firstLocalStylesheet);
+});
+
+const loadScript = (src) => new Promise((resolve, reject) => {
+  const script = document.createElement('script');
+  script.src = src;
+  script.async = true;
+  script.addEventListener('load', resolve, { once: true });
+  script.addEventListener('error', () => reject(new Error(`Unable to load script: ${src}`)), { once: true });
+  document.head.append(script);
+});
+
+const initializeReviewsCarousel = async () => {
+  await Promise.all([
+    loadStylesheet('https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css'),
+    loadScript('https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js'),
+  ]);
+
   new Swiper(reviewsCarousel, {
     slidesPerView: 1,
     spaceBetween: 24,
@@ -39,32 +63,68 @@ if (reviewsCarousel && 'IntersectionObserver' in window) {
   const reviewsObserver = new IntersectionObserver((entries, observer) => {
     if (entries.some((entry) => entry.isIntersecting)) {
       observer.disconnect();
-      initializeReviewsCarousel();
+      initializeReviewsCarousel().catch((error) => console.error(error));
     }
   }, { rootMargin: '200px 0px' });
 
   reviewsObserver.observe(reviewsCarousel);
 } else {
-  initializeReviewsCarousel();
+  initializeReviewsCarousel().catch((error) => console.error(error));
 }
 
-Fancybox.bind('[data-fancybox="coffee-gallery"]', {
-  animated: true,
-  showClass: 'f-fadeIn',
-  hideClass: 'f-fadeOut',
-  Images: {
-    zoom: true,
-    Panzoom: {
-      maxScale: 3,
-    },
-  },
-  Toolbar: {
-    display: {
-      left: [],
-      middle: [],
-      right: ['iterateZoom', 'fullscreen', 'close'],
-    },
-  },
+const gallerySelector = '[data-fancybox="coffee-gallery"]';
+let fancyboxLoadPromise;
+let fancyboxLoading = false;
+
+const initializeFancybox = () => {
+  if (!fancyboxLoadPromise) {
+    fancyboxLoadPromise = Promise.all([
+      loadStylesheet('https://cdn.jsdelivr.net/npm/@fancyapps/ui@5/dist/fancybox/fancybox.css'),
+      loadScript('https://cdn.jsdelivr.net/npm/@fancyapps/ui@5/dist/fancybox/fancybox.umd.js'),
+    ]).then(() => {
+      Fancybox.bind(gallerySelector, {
+        animated: true,
+        showClass: 'f-fadeIn',
+        hideClass: 'f-fadeOut',
+        Images: {
+          zoom: true,
+          Panzoom: {
+            maxScale: 3,
+          },
+        },
+        Toolbar: {
+          display: {
+            left: [],
+            middle: [],
+            right: ['iterateZoom', 'fullscreen', 'close'],
+          },
+        },
+      });
+    });
+  }
+
+  return fancyboxLoadPromise;
+};
+
+document.addEventListener('click', (event) => {
+  if (!(event.target instanceof Element)) return;
+
+  const trigger = event.target.closest(`a${gallerySelector}`);
+  if (!trigger || typeof Fancybox !== 'undefined') return;
+
+  event.preventDefault();
+  if (fancyboxLoading) return;
+
+  fancyboxLoading = true;
+  initializeFancybox()
+    .then(() => trigger.click())
+    .catch((error) => {
+      console.error(error);
+      window.location.assign(trigger.href);
+    })
+    .finally(() => {
+      fancyboxLoading = false;
+    });
 });
 
 if (document.getElementById('typed-text') && typeof Typed !== 'undefined') {
