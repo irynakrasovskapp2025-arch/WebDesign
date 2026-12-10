@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CandleSvit — соєві свічки та подарункові набори</title>
   <meta name="description" content="Натуральні соєві й кокосові свічки ручної роботи. Пройдіть квіз і підберіть аромат за настроєм або оберіть подарунковий набір.">
+  <link rel="preload" as="image" href="assets/images/hero_bg.webp" fetchpriority="high">
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5/dist/fancybox/fancybox.css">
@@ -19,7 +21,7 @@
     <p class="announcement">Свічки ручної роботи — тепло для вашого дому</p>
     <div class="mx-auto flex min-h-[72px] w-full max-w-7xl items-center justify-between gap-3 border-b border-[#e8dfd6] px-4 py-3 sm:px-6 md:gap-6 lg:px-8">
       <div class="inline-flex shrink-0 items-center gap-2.5 text-[#2c221e]">
-        <img class="h-12 w-12 object-contain max-[600px]:h-[42px] max-[600px]:w-[42px]" src="assets/images/logo.svg" alt="" loading="lazy" decoding="async">
+        <img class="h-12 w-12 object-contain max-[600px]:h-[42px] max-[600px]:w-[42px]" src="assets/images/logo.svg" alt="" width="48" height="48" decoding="async">
         <span class="font-serif text-[22px] max-[600px]:text-[19px]">CandleSvit</span>
       </div>
 
@@ -64,7 +66,7 @@
       <button class="product-dialog-close" type="button" aria-label="Закрити деталі товару">×</button>
     </div>
     <div class="product-dialog-content">
-      <img class="product-dialog-image" id="product-dialog-image" src="assets/images/products/candle-3.webp" alt="Свічка з соєвого воску" loading="lazy" decoding="async">
+      <img class="product-dialog-image" id="product-dialog-image" src="assets/images/products/candle-3.webp" alt="Свічка з соєвого воску" width="768" height="768" loading="lazy" decoding="async">
       <div class="product-dialog-details">
         <p class="product-dialog-description" id="product-dialog-description"></p>
         <dl class="product-specifications">
@@ -82,7 +84,7 @@
 
     <!-- Один h1 описує основну тему сторінки; наступні розділи починаються з h2. -->
     <section class="hero-section mb-12 overflow-hidden sm:mb-16" aria-labelledby="hero-title">
-      <img class="hero-image" src="assets/images/hero_bg.webp" alt="" aria-hidden="true" loading="eager" fetchpriority="high" decoding="async">
+      <img class="hero-image" src="assets/images/hero_bg.webp" alt="" aria-hidden="true" width="1672" height="941" loading="eager" fetchpriority="high" decoding="async">
       <div class="hero-container">
         <div class="hero-text">
           <h1 class="hero-title text-3xl leading-[1.15] sm:text-4xl lg:text-5xl" id="hero-title">Свічки, що створюють ваш настрій</h1>
@@ -125,7 +127,7 @@
         
         <!-- Product 1 -->
         <article class="product-card group flex h-full flex-col overflow-hidden rounded-2xl border border-[#e8dfd6] bg-white p-5 shadow-[0_4px_16px_rgba(44,34,30,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-[#8c6239]/30 hover:shadow-[0_12px_32px_rgba(44,34,30,0.08)]">
-          <button class="product-image-trigger mb-4 block w-full overflow-hidden rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2" type="button" aria-label="Переглянути деталі: Лаванда та Ваніль"><img class="product-img aspect-[4/3] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 group-focus-within:scale-105" src="assets/images/products/candle-3.webp" alt="Свічка з соєвого воску з ароматом лаванди та ванілі" loading="lazy" decoding="async"></button>
+          <button class="product-image-trigger mb-4 block w-full overflow-hidden rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2" type="button" aria-label="Переглянути деталі: Лаванда та Ваніль"><img class="product-img aspect-[4/3] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 group-focus-within:scale-105" src="assets/images/products/candle-3.webp" alt="Свічка з соєвого воску з ароматом лаванди та ванілі" width="768" height="768" loading="lazy" decoding="async"></button>
           <h3 class="product-name mb-2 font-sans text-lg font-semibold text-[#231B17]">Лаванда &amp; Ваніль</h3>
           <p class="product-desc mb-4 text-sm leading-6 text-[#6B7280]">Заспокійливі ноти лаванди й ванілі для вечірнього релаксу.</p>
           <div class="mt-auto border-t border-gray-100 pt-4">
@@ -140,7 +142,7 @@
 
         <!-- Product 2 -->
         <article class="product-card group flex h-full flex-col overflow-hidden rounded-2xl border border-[#e8dfd6] bg-white p-5 shadow-[0_4px_16px_rgba(44,34,30,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-[#8c6239]/30 hover:shadow-[0_12px_32px_rgba(44,34,30,0.08)]">
-          <button class="product-image-trigger mb-4 block w-full overflow-hidden rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2" type="button" aria-label="Переглянути деталі: Манго та Кокос"><img class="product-img aspect-[4/3] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 group-focus-within:scale-105" src="assets/images/products/candle-2.webp" alt="Декоративна свічка у формі ведмедика з ароматом манго та кокосу" loading="lazy" decoding="async"></button>
+          <button class="product-image-trigger mb-4 block w-full overflow-hidden rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2" type="button" aria-label="Переглянути деталі: Манго та Кокос"><img class="product-img aspect-[4/3] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 group-focus-within:scale-105" src="assets/images/products/candle-2.webp" alt="Декоративна свічка у формі ведмедика з ароматом манго та кокосу" width="768" height="768" loading="lazy" decoding="async"></button>
           <h3 class="product-name mb-2 font-sans text-lg font-semibold text-[#231B17]">Манго &amp; Кокос</h3>
           <p class="product-desc mb-4 text-sm leading-6 text-[#6B7280]">Соковиті ноти манго та кокосу — тропічний настрій для дому.</p>
           <div class="mt-auto border-t border-gray-100 pt-4">
@@ -155,7 +157,7 @@
 
         <!-- Product 3 -->
         <article class="product-card group flex h-full flex-col overflow-hidden rounded-2xl border border-[#e8dfd6] bg-white p-5 shadow-[0_4px_16px_rgba(44,34,30,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-[#8c6239]/30 hover:shadow-[0_12px_32px_rgba(44,34,30,0.08)]">
-          <button class="product-image-trigger mb-4 block w-full overflow-hidden rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2" type="button" aria-label="Переглянути деталі: Затишна Кориця"><img class="product-img aspect-[4/3] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 group-focus-within:scale-105" src="assets/images/products/candle-1.webp" alt="Свічка в скляній ємності з ароматом кориці та кави" loading="lazy" decoding="async"></button>
+          <button class="product-image-trigger mb-4 block w-full overflow-hidden rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2" type="button" aria-label="Переглянути деталі: Затишна Кориця"><img class="product-img aspect-[4/3] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 group-focus-within:scale-105" src="assets/images/products/candle-1.webp" alt="Свічка в скляній ємності з ароматом кориці та кави" width="768" height="768" loading="lazy" decoding="async"></button>
           <h3 class="product-name mb-2 font-sans text-lg font-semibold text-[#231B17]">Затишна Кориця</h3>
           <p class="product-desc mb-4 text-sm leading-6 text-[#6B7280]">Теплі ноти кориці та кави для затишних вечорів.</p>
           <div class="mt-auto border-t border-gray-100 pt-4">
@@ -170,7 +172,7 @@
 
         <!-- Product 4 -->
         <article class="product-card group flex h-full flex-col overflow-hidden rounded-2xl border border-[#e8dfd6] bg-white p-5 shadow-[0_4px_16px_rgba(44,34,30,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-[#8c6239]/30 hover:shadow-[0_12px_32px_rgba(44,34,30,0.08)]">
-          <button class="product-image-trigger mb-4 block w-full overflow-hidden rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2" type="button" aria-label="Переглянути деталі: Солона Карамель"><img class="product-img aspect-[4/3] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 group-focus-within:scale-105" src="assets/images/products/candle-5.webp" alt="Свічка у формі гарбуза з ароматом солоної карамелі" loading="lazy" decoding="async"></button>
+          <button class="product-image-trigger mb-4 block w-full overflow-hidden rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2" type="button" aria-label="Переглянути деталі: Солона Карамель"><img class="product-img aspect-[4/3] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 group-focus-within:scale-105" src="assets/images/products/candle-5.webp" alt="Свічка у формі гарбуза з ароматом солоної карамелі" width="768" height="768" loading="lazy" decoding="async"></button>
           <h3 class="product-name mb-2 font-sans text-lg font-semibold text-[#231B17]">Солона Карамель</h3>
           <p class="product-desc mb-4 text-sm leading-6 text-[#6B7280]">Солодкі ноти карамелі з легкою солонуватістю для затишку.</p>
           <div class="mt-auto border-t border-gray-100 pt-4">
@@ -185,7 +187,7 @@
 
         <!-- Product 5 -->
         <article class="product-card group flex h-full flex-col overflow-hidden rounded-2xl border border-[#e8dfd6] bg-white p-5 shadow-[0_4px_16px_rgba(44,34,30,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-[#8c6239]/30 hover:shadow-[0_12px_32px_rgba(44,34,30,0.08)]">
-          <button class="product-image-trigger mb-4 block w-full overflow-hidden rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2" type="button" aria-label="Переглянути деталі: Подарунковий набір Hygge"><img class="product-img aspect-[4/3] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 group-focus-within:scale-105" src="assets/images/products/candle-6.webp" alt="Подарунковий набір із двох свічок та дерев’яного підсвічника" loading="lazy" decoding="async"></button>
+          <button class="product-image-trigger mb-4 block w-full overflow-hidden rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2" type="button" aria-label="Переглянути деталі: Подарунковий набір Hygge"><img class="product-img aspect-[4/3] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 group-focus-within:scale-105" src="assets/images/products/candle-6.webp" alt="Подарунковий набір із двох свічок та дерев’яного підсвічника" width="567" height="335" loading="lazy" decoding="async"></button>
           <h3 class="product-name mb-2 font-sans text-lg font-semibold text-[#231B17]">Подарунковий набір «Hygge»</h3>
           <p class="product-desc mb-4 text-sm leading-6 text-[#6B7280]">Дві свічки та дерев’яний підсвічник для подарунка й затишку.</p>
           <div class="mt-auto border-t border-gray-100 pt-4">
@@ -200,7 +202,7 @@
 
         <!-- Product 6 -->
         <article class="product-card group flex h-full flex-col overflow-hidden rounded-2xl border border-[#e8dfd6] bg-white p-5 shadow-[0_4px_16px_rgba(44,34,30,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-[#8c6239]/30 hover:shadow-[0_12px_32px_rgba(44,34,30,0.08)]">
-          <button class="product-image-trigger mb-4 block w-full overflow-hidden rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2" type="button" aria-label="Переглянути деталі: Хвойний Ліс"><img class="product-img aspect-[4/3] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 group-focus-within:scale-105" src="assets/images/products/candle-4.webp" alt="Свічка з ароматом соснової хвої та кедру" loading="lazy" decoding="async"></button>
+          <button class="product-image-trigger mb-4 block w-full overflow-hidden rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2" type="button" aria-label="Переглянути деталі: Хвойний Ліс"><img class="product-img aspect-[4/3] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 group-focus-within:scale-105" src="assets/images/products/candle-4.webp" alt="Свічка з ароматом соснової хвої та кедру" width="768" height="768" loading="lazy" decoding="async"></button>
           <h3 class="product-name mb-2 font-sans text-lg font-semibold text-[#231B17]">Хвойний Ліс</h3>
           <p class="product-desc mb-4 text-sm leading-6 text-[#6B7280]">Свіжі ноти соснової хвої та кедру для природної атмосфери.</p>
           <div class="mt-auto border-t border-gray-100 pt-4">
@@ -741,7 +743,7 @@
      class="group relative block overflow-hidden rounded-2xl shadow-sm ring-1 ring-stone-200/70">
     <img src="https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?auto=format&fit=crop&w=600&h=600&q=80"
          alt="Кавова свічка CandleSvit" loading="lazy"
-         class="aspect-square w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+         width="600" height="600" class="aspect-square w-full object-cover transition-transform duration-500 group-hover:scale-105" />
   </a>
 
 
@@ -751,7 +753,7 @@
      class="group relative block overflow-hidden rounded-2xl shadow-sm ring-1 ring-stone-200/70">
     <img src="https://images.unsplash.com/photo-1602523961358-f9f03dd557db?auto=format&fit=crop&w=600&h=600&q=80"
          alt="Свічка ручної заливки з соєвого воску" loading="lazy"
-         class="aspect-square w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+         width="600" height="600" class="aspect-square w-full object-cover transition-transform duration-500 group-hover:scale-105" />
   </a>
 
 
@@ -761,7 +763,7 @@
      class="group relative block overflow-hidden rounded-2xl shadow-sm ring-1 ring-stone-200/70">
     <img src="https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=600&h=600&q=80"
          alt="Ароматична свічка ваніль і кедр" loading="lazy"
-         class="aspect-square w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+         width="600" height="600" class="aspect-square w-full object-cover transition-transform duration-500 group-hover:scale-105" />
   </a>
 </div>
 
@@ -770,7 +772,7 @@
     <div class="mx-auto flex max-w-7xl flex-col items-center gap-6 md:flex-row md:flex-wrap md:justify-between">
       <section aria-labelledby="footer-brand-title">
         <a class="inline-flex items-center gap-3 rounded-sm text-white transition-colors hover:text-blue-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#1f2937]" href="#top">
-          <img class="h-10 w-10 object-contain" src="assets/images/logo.svg" alt="" loading="lazy" decoding="async">
+          <img class="h-10 w-10 object-contain" src="assets/images/logo.svg" alt="" width="40" height="40" loading="lazy" decoding="async">
           <span class="font-serif text-xl font-semibold">CandleSvit</span>
         </a>
         <h2 class="sr-only" id="footer-brand-title">Про CandleSvit</h2>
@@ -831,7 +833,7 @@
   <script src="js/candle-builder.js" defer></script>
   <script src="js/quiz.js" defer></script>
   <script src="js/validation.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5/dist/fancybox/fancybox.umd.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0"></script>
-  <script src="js/script.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5/dist/fancybox/fancybox.umd.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0" defer></script>
+  <script src="js/script.js" defer></script>
