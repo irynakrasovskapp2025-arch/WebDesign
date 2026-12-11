@@ -11,6 +11,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 104px;
 }
 
 /* ==========================================================================
@@ -204,10 +205,12 @@ button {
 
 /* HEADER */
 .header {
-  position: relative;
-  z-index: auto;
+  position: sticky;
+  top: 0;
+  z-index: 50;
   padding: 0;
   background: var(--color-bg-main);
+  box-shadow: 0 4px 14px rgba(44, 34, 30, 0.08);
 }
 
 .announcement {
