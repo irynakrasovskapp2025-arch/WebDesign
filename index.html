@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CandleSvit — соєві свічки та подарункові набори</title>
   <meta name="description" content="Натуральні соєві й кокосові свічки ручної роботи. Пройдіть квіз і підберіть аромат за настроєм або оберіть подарунковий набір.">
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('theme');
+        var theme = savedTheme === 'dark' || savedTheme === 'light'
+          ? savedTheme
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.classList.toggle('dark', theme === 'dark');
+        document.documentElement.style.colorScheme = theme;
+      } catch (error) {}
+    }());
+  </script>
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -33,6 +45,11 @@
       </nav>
 
       <div class="flex shrink-0 items-center gap-2">
+        <button class="theme-toggle" id="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Увімкнути темну тему" title="Змінити тему">
+          <i class="theme-toggle-icon theme-toggle-icon--sun fa-solid fa-sun" aria-hidden="true"></i>
+          <i class="theme-toggle-icon theme-toggle-icon--moon fa-solid fa-moon" aria-hidden="true"></i>
+          <span class="sr-only theme-toggle-label">Темна тема</span>
+        </button>
         <button class="cart-toggle inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#e8dfd6] px-3 py-2 text-sm text-[#2c221e] transition-colors hover:bg-[#f5efe6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8c6239] focus-visible:ring-offset-2" id="cart-toggle" type="button" aria-haspopup="dialog" aria-controls="cart-dialog" aria-expanded="false">
           <i class="icon fa-solid fa-basket-shopping" aria-hidden="true"></i>
           <span class="cart-count" aria-live="polite" aria-atomic="true">Кошик (0)</span>
@@ -826,6 +843,7 @@
     <p class="mx-auto mt-10 max-w-7xl border-t border-gray-600 pt-6 text-sm text-gray-300">© 2026 CandleSvit. Усі права захищені.</p>
   </footer>
 
+  <script src="js/data-loader.js" defer></script>
   <script src="js/cart.js" defer></script>
   <script src="js/candle-builder.js" defer></script>
   <script src="js/quiz.js" defer></script>

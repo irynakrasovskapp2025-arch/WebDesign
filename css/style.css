@@ -11,7 +11,6 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 104px;
 }
 
 /* ==========================================================================
@@ -147,6 +146,42 @@ button {
 .fa-recycle { --fa: "\f1b8"; }
 .fa-fire-flame-curved { --fa: "\f7e4"; }
 .fa-cart-plus { --fa: "\f217"; }
+.fa-sun { --fa: "\f185"; }
+.fa-moon { --fa: "\f186"; }
+
+.theme-toggle {
+  display: inline-grid;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--color-border-light);
+  border-radius: 12px;
+  background: var(--color-bg-card);
+  color: var(--color-primary-brand);
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.theme-toggle:hover {
+  border-color: var(--color-accent-warm);
+  color: var(--color-accent-warm);
+}
+
+.theme-toggle-icon {
+  grid-area: 1 / 1;
+  font-size: 17px;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.theme-toggle-icon--moon {
+  opacity: 0;
+  transform: rotate(-20deg) scale(0.75);
+}
+
+.theme-toggle-icon--sun {
+  opacity: 1;
+  transform: rotate(0) scale(1);
+}
 
 .icon--section {
   --icon-size: 22px;
@@ -205,12 +240,10 @@ button {
 
 /* HEADER */
 .header {
-  position: sticky;
-  top: 0;
-  z-index: 50;
+  position: relative;
+  z-index: auto;
   padding: 0;
   background: var(--color-bg-main);
-  box-shadow: 0 4px 14px rgba(44, 34, 30, 0.08);
 }
 
 .announcement {
@@ -1696,4 +1729,342 @@ input:focus-visible {
     flex-basis: calc(50% - 24px);
     text-align: left;
   }
+}
+
+/* Dark theme: variables plus Tailwind's class overrides in the existing build */
+html.dark {
+  --color-primary-brand: #f5efe6;
+  --color-primary-hover: #724f2d;
+  --color-accent-warm: #8c6239;
+  --color-accent-green: #2d2420;
+  --color-text-main: #f5efe6;
+  --color-text-muted: #d4c9c1;
+  --color-text-light: #f5efe6;
+  --color-bg-main: #17120f;
+  --color-bg-card: #251d18;
+  --color-bg-section-light: #302720;
+  --color-bg-section-dark: #211a16;
+  --color-border-light: #4a3d34;
+  --shadow-hover: 0 12px 32px rgba(0, 0, 0, 0.28);
+  background: var(--color-bg-main);
+}
+
+html.dark body,
+html.dark .header,
+html.dark .cart-dialog,
+html.dark .product-dialog,
+html.dark .feedback-success-dialog {
+  background: var(--color-bg-main);
+  color: var(--color-text-main);
+}
+
+html.dark h1,
+html.dark h2,
+html.dark h3,
+html.dark h4,
+html.dark h5,
+html.dark h6 {
+  color: var(--color-text-main);
+}
+
+html.dark .header > div,
+html.dark .feature-card,
+html.dark .product-card,
+html.dark .testimonial-item,
+html.dark .builder-box,
+html.dark .cart-dialog,
+html.dark .product-dialog,
+html.dark .reviews-swiper figure,
+html.dark dialog {
+  background: var(--color-bg-card);
+  color: var(--color-text-main);
+  border-color: var(--color-border-light);
+}
+
+html.dark .header [class*="text-[#2c221e]"],
+html.dark .header nav a,
+html.dark .cart-toggle,
+html.dark .theme-toggle,
+html.dark .cart-close,
+html.dark .cart-quantity-button,
+html.dark .product-dialog-close,
+html.dark .builder-box,
+html.dark .quiz-option,
+html.dark .quiz-controls .quiz-back,
+html.dark .quiz-result-actions .quiz-restart {
+  color: var(--color-text-main);
+  border-color: var(--color-border-light);
+}
+
+html.dark .feature-text,
+html.dark .product-desc,
+html.dark .testimonial-author,
+html.dark .quiz-progress,
+html.dark .builder-intro,
+html.dark .quiz-result-description,
+html.dark .product-dialog-description,
+html.dark .product-specifications dt,
+html.dark .cart-empty,
+html.dark .cart-item-description,
+html.dark .reviews-swiper blockquote,
+html.dark .reviews-swiper figcaption p,
+html.dark .site-footer p,
+html.dark #catalog .product-desc,
+html.dark #catalog .text-right {
+  color: var(--color-text-muted);
+}
+
+html.dark .announcement,
+html.dark .cta-banner-section,
+html.dark .quiz-option:hover,
+html.dark .quiz-option:has(input:checked),
+html.dark .product-img,
+html.dark .product-image-trigger,
+html.dark .theme-toggle {
+  background: var(--color-bg-section-light);
+}
+
+html.dark .border-[#e8dfd6],
+html.dark .border-gray-100,
+html.dark .border-gray-600,
+html.dark .border-slate-300,
+html.dark .ring-stone-200,
+html.dark .ring-stone-200\/70,
+html.dark .product-card,
+html.dark .feature-card,
+html.dark .testimonial-item,
+html.dark .quiz-option,
+html.dark .cart-dialog,
+html.dark .product-dialog,
+html.dark .product-specifications > div,
+html.dark .cart-summary,
+html.dark .cart-item,
+html.dark #catalog .product-card .border-t {
+  border-color: var(--color-border-light);
+}
+
+html.dark input,
+html.dark textarea,
+html.dark select {
+  background: var(--color-bg-card);
+  color: var(--color-text-main);
+  border-color: var(--color-border-light);
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: var(--color-text-muted);
+}
+
+html.dark .reviews-swiper figure,
+html.dark .reviews-swiper blockquote,
+html.dark .reviews-swiper figcaption p {
+  --tw-ring-color: var(--color-border-light);
+}
+
+html.dark .theme-toggle-icon--sun {
+  opacity: 0;
+  transform: rotate(20deg) scale(0.75);
+}
+
+html.dark .theme-toggle-icon--moon {
+  opacity: 1;
+  transform: rotate(0) scale(1);
+}
+
+/* Dark theme: all light surfaces become dark; text stays light */
+html.dark body,
+html.dark main,
+html.dark section,
+html.dark article,
+html.dark figure,
+html.dark dialog,
+html.dark .bg-white,
+html.dark .bg-\[\#fdfbf7\],
+html.dark .site-footer,
+html.dark .builder-box,
+html.dark #reviews {
+  background: var(--color-bg-card);
+  color: var(--color-text-main);
+}
+
+html.dark .bg-gradient-to-b {
+  background-image: none;
+  background: var(--color-bg-main);
+}
+
+html.dark h1,
+html.dark h2,
+html.dark h3,
+html.dark h4,
+html.dark h5,
+html.dark h6,
+html.dark p,
+html.dark span,
+html.dark label,
+html.dark address,
+html.dark blockquote,
+html.dark dt,
+html.dark dd,
+html.dark li,
+html.dark a,
+html.dark .text-slate-900,
+html.dark .text-slate-700,
+html.dark .text-slate-600,
+html.dark .text-slate-500,
+html.dark .text-stone-900,
+html.dark .text-stone-600,
+html.dark .text-stone-500,
+html.dark .text-stone-400,
+html.dark .text-gray-200,
+html.dark .text-gray-300,
+html.dark .text-\[\#231B17\],
+html.dark .text-\[#2c221e\],
+html.dark .text-\[\#5a4e48\],
+html.dark .text-\[\#6B7280\] {
+  color: var(--color-text-main);
+}
+
+html.dark a:hover,
+html.dark .text-candle-600,
+html.dark .text-candle-500,
+html.dark .text-blue-700 {
+  color: #e0b27f;
+}
+
+/* In dark mode, form and footer accent states are white instead of blue */
+html.dark #feedbackForm input,
+html.dark #feedbackForm textarea,
+html.dark #feedbackForm select,
+html.dark #feedback-success-dialog {
+  background: #17120f;
+  color: #ffffff;
+  border-color: #75665d;
+}
+
+html.dark #feedbackForm [type="checkbox"] {
+  accent-color: #ffffff;
+  border-color: #ffffff;
+}
+
+html.dark #feedbackForm a,
+html.dark #feedbackForm .text-blue-700,
+html.dark #feedbackForm .hover\:text-blue-900:hover {
+  color: #ffffff;
+}
+
+html.dark #feedbackForm input:focus-visible,
+html.dark #feedbackForm textarea:focus-visible,
+html.dark #feedbackForm select:focus-visible,
+html.dark #feedbackForm [type="checkbox"]:focus-visible,
+html.dark #feedbackForm a:focus-visible,
+html.dark .site-footer a:focus-visible {
+  border-color: #ffffff;
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+  --tw-ring-color: #ffffff !important;
+  --tw-ring-offset-color: #17120f;
+}
+
+html.dark input,
+html.dark textarea,
+html.dark select,
+html.dark #feedback-success-dialog,
+html.dark section.mx-auto.mt-12 {
+  background: #17120f;
+  color: #ffffff;
+  border-color: #75665d;
+  caret-color: #ffffff;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #d4c9c1;
+  opacity: 1;
+}
+
+html.dark input:hover,
+html.dark textarea:hover,
+html.dark select:hover {
+  border-color: #bda99a;
+}
+
+html.dark [aria-invalid="true"],
+html.dark input:invalid:not(:placeholder-shown),
+html.dark textarea:invalid:not(:placeholder-shown),
+html.dark [id$="-error"] {
+  border-color: #ff9e99;
+  color: #ffb4af;
+  outline-color: #ff9e99;
+}
+
+html.dark button:focus-visible,
+html.dark a:focus-visible,
+html.dark input:focus-visible,
+html.dark textarea:focus-visible,
+html.dark select:focus-visible {
+  outline: 3px solid #f2c98f;
+  outline-offset: 3px;
+  --tw-ring-color: #f2c98f !important;
+  --tw-ring-offset-color: #17120f;
+}
+
+html.dark .border-[#e8dfd6],
+html.dark .border-gray-100,
+html.dark .border-gray-600,
+html.dark .border-slate-300,
+html.dark .ring-stone-200,
+html.dark .ring-stone-200\/70 {
+  border-color: var(--color-border-light);
+}
+
+/* Candle builder widget: keep every content surface dark and text light */
+html.dark #candle-builder,
+html.dark #candle-builder > div,
+html.dark #candle-builder aside,
+html.dark #candle-builder aside > div,
+html.dark #candle-builder label,
+html.dark #candle-builder legend,
+html.dark #candle-builder [data-candle-output="summary"],
+html.dark #candle-builder [data-candle-output="price"],
+html.dark #candle-builder [data-candle-price-label],
+html.dark #candle-builder [data-candle-quantity] {
+  background: #251d18;
+  color: #f5efe6;
+  border-color: #4a3d34;
+}
+
+html.dark #candle-builder p,
+html.dark #candle-builder span,
+html.dark #candle-builder strong,
+html.dark #candle-builder h2,
+html.dark #candle-builder h3,
+html.dark #candle-builder label,
+html.dark #candle-builder legend,
+html.dark #candle-builder select,
+html.dark #candle-builder input {
+  color: #f5efe6;
+}
+
+html.dark #candle-builder select,
+html.dark #candle-builder [data-candle-quantity] {
+  background: #17120f;
+  border-color: #75665d;
+  caret-color: #f5efe6;
+}
+
+html.dark #candle-builder select option {
+  background: #17120f;
+  color: #f5efe6;
+}
+
+html.dark #candle-builder [data-candle-output="error"],
+html.dark #candle-builder [data-candle-quantity-error],
+html.dark #candle-builder [data-candle-error] {
+  color: #ffb4af;
+}
+
+html.dark #candle-builder [data-candle-submit]:disabled {
+  background: #4a3d34;
+  color: #d4c9c1;
 }

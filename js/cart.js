@@ -5,7 +5,7 @@ const cartItemsList = document.querySelector("#cart-items");
 const cartEmpty = document.querySelector("#cart-empty");
 const cartTotal = document.querySelector("#cart-total");
 const cartCount = document.querySelector(".cart-count");
-const productCards = [...document.querySelectorAll(".product-card")];
+let productCards = [...document.querySelectorAll(".product-card")];
 const cart = new Map();
 const productDialog = document.querySelector("#product-dialog");
 const productDialogClose = document.querySelector(".product-dialog-close");
@@ -13,7 +13,7 @@ const productDialogAdd = document.querySelector("#product-dialog-add");
 let activeProductId = null;
 let productDetailTrigger = null;
 
-const products = productCards.map((card, index) => {
+let products = productCards.map((card, index) => {
   const priceText = card.querySelector(".product-price").textContent;
 
   return {
@@ -198,17 +198,37 @@ cartItemsList.addEventListener("click", (event) => {
   updateCart();
 });
 
-for (const [index, card] of productCards.entries()) {
-  for (const trigger of card.querySelectorAll(".product-details-trigger, .product-image-trigger")) {
-    trigger.addEventListener("click", (event) => {
-      openProductDetails(String(index), event.currentTarget);
+function bindProductCards() {
+  for (const [index, card] of productCards.entries()) {
+    for (const trigger of card.querySelectorAll(".product-details-trigger, .product-image-trigger")) {
+      trigger.addEventListener("click", (event) => {
+        openProductDetails(String(index), event.currentTarget);
+      });
+    }
+
+    card.querySelector(".product-btn button").addEventListener("click", () => {
+      addProductToCart(String(index));
     });
   }
-
-  card.querySelector(".product-btn button").addEventListener("click", () => {
-    addProductToCart(String(index));
-  });
 }
+
+bindProductCards();
+
+document.addEventListener("candle:data-ready", (event) => {
+  productCards = [...document.querySelectorAll(".product-card")];
+  products = event.detail.products.map((product, index) => ({
+    id: String(index),
+    name: product.name,
+    description: product.description,
+    price: product.price,
+    image: product.image,
+    imageAlt: product.imageAlt,
+    wick: product.wick,
+    wax: product.wax,
+    burnTime: product.burnTime
+  }));
+  bindProductCards();
+});
 
 productDialogClose.addEventListener("click", () => productDialog.close());
 

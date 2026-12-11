@@ -1,3 +1,48 @@
+const themeToggle = document.getElementById('theme-toggle');
+
+const applyTheme = (theme, persist = true) => {
+  const isDark = theme === 'dark';
+  document.documentElement.classList.toggle('dark', isDark);
+  document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+
+  if (themeToggle) {
+    themeToggle.setAttribute('aria-checked', String(isDark));
+    themeToggle.setAttribute('aria-label', isDark ? 'Увімкнути світлу тему' : 'Увімкнути темну тему');
+    themeToggle.setAttribute('title', isDark ? 'Увімкнути світлу тему' : 'Увімкнути темну тему');
+  }
+
+  if (persist) {
+    try {
+      localStorage.setItem('theme', theme);
+    } catch (error) {
+      console.error('Unable to save theme preference:', error);
+    }
+  }
+};
+
+if (themeToggle) {
+  applyTheme(document.documentElement.classList.contains('dark') ? 'dark' : 'light', false);
+  themeToggle.addEventListener('click', () => {
+    const nextTheme = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+    applyTheme(nextTheme);
+  });
+}
+
+const savedTheme = (() => {
+  try {
+    return localStorage.getItem('theme');
+  } catch (error) {
+    return null;
+  }
+})();
+
+if (!savedTheme && window.matchMedia) {
+  const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+  systemTheme.addEventListener?.('change', (event) => {
+    applyTheme(event.matches ? 'dark' : 'light');
+  });
+}
+
 const reviewsCarousel = document.querySelector('.reviews-swiper');
 
 const loadStylesheet = (href) => new Promise((resolve, reject) => {
@@ -59,18 +104,27 @@ const initializeReviewsCarousel = async () => {
   });
 };
 
-if (reviewsCarousel && 'IntersectionObserver' in window) {
-  const reviewsObserver = new IntersectionObserver((entries, observer) => {
-    if (entries.some((entry) => entry.isIntersecting)) {
-      observer.disconnect();
-      initializeReviewsCarousel().catch((error) => console.error(error));
-    }
-  }, { rootMargin: '200px 0px' });
+let reviewsCarouselInitialized = false;
 
-  reviewsObserver.observe(reviewsCarousel);
-} else {
-  initializeReviewsCarousel().catch((error) => console.error(error));
-}
+const startReviewsCarousel = () => {
+  if (reviewsCarouselInitialized || !reviewsCarousel) return;
+  reviewsCarouselInitialized = true;
+
+  if ('IntersectionObserver' in window) {
+    const reviewsObserver = new IntersectionObserver((entries, observer) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        observer.disconnect();
+        initializeReviewsCarousel().catch((error) => console.error(error));
+      }
+    }, { rootMargin: '200px 0px' });
+    reviewsObserver.observe(reviewsCarousel);
+  } else {
+    initializeReviewsCarousel().catch((error) => console.error(error));
+  }
+};
+
+document.addEventListener('candle:data-ready', startReviewsCarousel, { once: true });
+if (window.CandleSvitData) startReviewsCarousel();
 
 const gallerySelector = '[data-fancybox="coffee-gallery"]';
 let fancyboxLoadPromise;
